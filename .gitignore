@@ -8,3 +8,5 @@ fix.py
 write_templates.py
 .DS_Store
 Thumbs.d
+write_*.py
+fix.py
