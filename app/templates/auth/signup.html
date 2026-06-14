@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Sign Up - SellerSync{% endblock %}
+{% block content %}
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#EEF2FF;">
+  <div style="width:100%;max-width:460px;padding:1rem;">
+    <div class="text-center mb-4">
+      <div style="font-size:1.8rem;font-weight:700;color:#4F46E5;">SellerSync</div>
+      <p class="text-muted mt-1">For Instagram sellers</p>
+    </div>
+    <div style="background:#fff;border-radius:16px;padding:2rem;border:1px solid #E5E7EB;">
+      <h2 style="font-size:1.3rem;font-weight:600;margin-bottom:1.5rem;">Create account</h2>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Your name</label>
+          <input type="text" name="name" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Shop name</label>
+          <input type="text" name="shop_name" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" name="password" class="form-control" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Confirm password</label>
+          <input type="password" name="confirm_password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn w-100" style="background:#4F46E5;color:#fff;padding:0.7rem;border-radius:8px;">Create account</button>
+      </form>
+      <p class="text-center text-muted mt-3 mb-0">
+        Have an account? <a href="/auth/login" style="color:#4F46E5;">Log in</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

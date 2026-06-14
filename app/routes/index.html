@@ -1,0 +1,106 @@
+[System.IO.File]::WriteAllText("$PWD\app\templates\dashboard\index.html", @"
+{% extends 'base.html' %}
+{% block sidebar %}
+<aside class="sidebar">
+  <a href="{{ url_for('dashboard.index') }}" class="sidebar-brand">Seller<span>Sync</span></a>
+  <nav style="padding: 1rem 0;">
+    <div class="nav-section-label">Main</div>
+    <div class="nav-item"><a href="{{ url_for('dashboard.index') }}"><i class="bi bi-grid-1x2"></i> Dashboard</a></div>
+    <div class="nav-item"><a href="{{ url_for('inbox.index') }}"><i class="bi bi-chat-dots"></i> Inbox</a></div>
+    <div class="nav-section-label">Store</div>
+    <div class="nav-item"><a href="{{ url_for('inventory.index') }}"><i class="bi bi-box-seam"></i> Inventory</a></div>
+    <div class="nav-item"><a href="{{ url_for('orders.index') }}"><i class="bi bi-receipt"></i> Orders</a></div>
+    <div class="nav-item"><a href="{{ url_for('customers.index') }}"><i class="bi bi-people"></i> Customers</a></div>
+    <div class="nav-section-label">Account</div>
+    <div class="nav-item"><a href="{{ url_for('auth.logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a></div>
+  </nav>
+</aside>
+<div class="main-content">
+<div class="topbar">
+  <span class="fw-semibold">{{ current_user.shop_name }}</span>
+  <span class="text-muted">{{ current_user.name }}</span>
+</div>
+<div class="page-body">
+{% endblock %}
+{% block title %}Dashboard - SellerSync{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <h1 style="font-size:1.4rem;font-weight:600;color:#111;">Welcome, {{ current_user.name.split()[0] }} !</h1>
+  <p class="text-muted mb-0">Here's what's happening with {{ current_user.shop_name }} today.</p>
+</div>
+{% if low_stock %}
+<div class="alert mb-4" style="background:#FFFBEB;border:1px solid #FCD34D;border-radius:12px;color:#92400E;">
+  <strong>{{ low_stock|length }} product{{ 's' if low_stock|length > 1 }} low on stock:</strong>
+  {% for p in low_stock[:3] %}<span class="badge ms-1" style="background:#FEF3C7;color:#92400E;">{{ p.name }} ({{ p.stock_count }} left)</span>{% endfor %}
+</div>
+{% endif %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div class="d-flex justify-content-between align-items-start">
+        <div><div class="stat-label">Weekly revenue</div><div class="stat-value">Rs. {{ "{:,.0f}".format(weekly_revenue) }}</div></div>
+        <div class="stat-icon" style="background:#EEF2FF;color:#4F46E5;"><i class="bi bi-currency-rupee"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div class="d-flex justify-content-between align-items-start">
+        <div><div class="stat-label">Pending orders</div><div class="stat-value">{{ pending_orders }}</div></div>
+        <div class="stat-icon" style="background:#FFF7ED;color:#EA580C;"><i class="bi bi-receipt"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div class="d-flex justify-content-between align-items-start">
+        <div><div class="stat-label">Total products</div><div class="stat-value">{{ total_products }}</div></div>
+        <div class="stat-icon" style="background:#F0FDF4;color:#16A34A;"><i class="bi bi-box-seam"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div class="d-flex justify-content-between align-items-start">
+        <div><div class="stat-label">Total customers</div><div class="stat-value">{{ total_customers }}</div></div>
+        <div class="stat-icon" style="background:#FDF4FF;color:#9333EA;"><i class="bi bi-people"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;">
+  <div class="d-flex align-items-center justify-content-between p-3" style="border-bottom:1px solid #E5E7EB;">
+    <h2 style="font-size:1rem;font-weight:600;margin:0;">Recent orders</h2>
+  </div>
+  {% if recent_orders %}
+  <table class="table table-hover mb-0" style="font-size:0.88rem;">
+    <thead style="background:#F9FAFB;">
+      <tr>
+        <th class="px-3 py-2 text-muted fw-medium">Order</th>
+        <th class="py-2 text-muted fw-medium">Customer</th>
+        <th class="py-2 text-muted fw-medium">Amount</th>
+        <th class="py-2 text-muted fw-medium">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in recent_orders %}
+      <tr>
+        <td class="px-3 py-2 fw-medium">{{ order.order_number or '#' ~ order.id }}</td>
+        <td class="py-2">{{ order.customer.name if order.customer else '-' }}</td>
+        <td class="py-2">Rs. {{ "{:,.0f}".format(order.total_amount) }}</td>
+        <td class="py-2"><span class="badge-status badge-status-{{ order.status }}">{{ order.status|title }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="text-center py-5 text-muted">
+    <i class="bi bi-receipt" style="font-size:2rem;opacity:0.3;"></i>
+    <p class="mt-2 mb-0">No orders yet. Add your first order to get started.</p>
+  </div>
+  {% endif %}
+</div>
+</div>
+</div>
+{% endblock %}
+"@, [System.Text.Encoding]::UTF8)

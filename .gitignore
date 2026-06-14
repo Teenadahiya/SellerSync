@@ -1,0 +1,10 @@
+.env
+venv/
+.db
+instance/
+__pycache__/
+*.pyc
+fix.py
+write_templates.py
+.DS_Store
+Thumbs.d

@@ -1,0 +1,8 @@
+Flask 
+Flask-SQLALchmey
+Flask-Login
+Flask-WTF
+python-dotenv
+WTForms
+email-validator
+Werkzeug

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>{% block title %}SellerSync{% endblock %}</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+body{background:#F8F9FA;font-family:"Segoe UI",sans-serif;}
+.sidebar{width:240px;min-height:100vh;background:#fff;border-right:1px solid #E5E7EB;position:fixed;top:0;left:0;z-index:100;}
+.sidebar-brand{padding:1.25rem 1.5rem;border-bottom:1px solid #E5E7EB;font-size:1.2rem;font-weight:700;color:#4F46E5;text-decoration:none;display:block;}
+.sidebar-brand span{color:#111;}
+.nav-item a{display:flex;align-items:center;gap:10px;padding:0.6rem 1.5rem;color:#6B7280;text-decoration:none;font-size:0.9rem;}
+.nav-item a:hover{background:#EEF2FF;color:#4F46E5;font-weight:500;}
+.nav-item a i{font-size:1.1rem;width:20px;}
+.nav-section-label{font-size:0.7rem;font-weight:600;text-transform:uppercase;color:#9CA3AF;padding:1rem 1.5rem 0.3rem;}
+.main-content{margin-left:240px;min-height:100vh;}
+.topbar{background:#fff;border-bottom:1px solid #E5E7EB;padding:0.85rem 2rem;display:flex;align-items:center;justify-content:space-between;}
+.page-body{padding:2rem;}
+.stat-card{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:1.25rem 1.5rem;}
+.stat-card .stat-label{font-size:0.8rem;color:#6B7280;margin-bottom:4px;}
+.stat-card .stat-value{font-size:1.75rem;font-weight:600;color:#111;line-height:1;}
+.badge-status{font-size:0.75rem;padding:3px 10px;border-radius:20px;font-weight:500;}
+.badge-status-new{background:#EFF6FF;color:#1D4ED8;}
+.badge-status-confirmed{background:#F0FDF4;color:#15803D;}
+.badge-status-packed{background:#FFFBEB;color:#B45309;}
+.badge-status-shipped{background:#F5F3FF;color:#6D28D9;}
+.badge-status-delivered{background:#F0FDF4;color:#166534;}
+.badge-status-cancelled{background:#FEF2F2;color:#DC2626;}
+</style>
+</head>
+<body>
+{% block sidebar %}{% endblock %}
+{% block content %}{% endblock %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

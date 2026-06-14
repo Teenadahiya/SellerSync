@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - SellerSync{% endblock %}
+{% block sidebar %}
+<aside class="sidebar">
+  <a href="{{ url_for('dashboard.index') }}" class="sidebar-brand">Seller<span>Sync</span></a>
+  <nav style="padding: 1rem 0;">
+    <div class="nav-section-label">Main</div>
+    <div class="nav-item"><a href="{{ url_for('dashboard.index') }}"><i class="bi bi-grid-1x2"></i> Dashboard</a></div>
+    <div class="nav-item"><a href="{{ url_for('inbox.index') }}"><i class="bi bi-chat-dots"></i> Inbox</a></div>
+    <div class="nav-section-label">Store</div>
+    <div class="nav-item"><a href="{{ url_for('inventory.index') }}"><i class="bi bi-box-seam"></i> Inventory</a></div>
+    <div class="nav-item"><a href="{{ url_for('orders.index') }}"><i class="bi bi-receipt"></i> Orders</a></div>
+    <div class="nav-item"><a href="{{ url_for('customers.index') }}"><i class="bi bi-people"></i> Customers</a></div>
+    <div class="nav-section-label">Account</div>
+    <div class="nav-item"><a href="{{ url_for('auth.logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a></div>
+  </nav>
+</aside>
+<div class="main-content">
+  <div class="topbar">
+    <span class="fw-semibold">{{ current_user.shop_name }}</span>
+    <span class="text-muted">{{ current_user.name }}</span>
+  </div>
+  <div class="page-body">
+{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <h1 style="font-size:1.4rem;font-weight:600;color:#111;">Welcome, {{ current_user.name.split()[0] }}!</h1>
+  <p class="text-muted mb-0">Here is what is happening with {{ current_user.shop_name }} today.</p>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div class="stat-label">Weekly revenue</div>
+      <div class="stat-value">Rs. {{ "{:,.0f}".format(weekly_revenue) }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div class="stat-label">Pending orders</div>
+      <div class="stat-value">{{ pending_orders }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div class="stat-label">Total products</div>
+      <div class="stat-value">{{ total_products }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-card">
+      <div class="stat-label">Total customers</div>
+      <div class="stat-value">{{ total_customers }}</div>
+    </div>
+  </div>
+</div>
+<div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;">
+  <div class="p-3" style="border-bottom:1px solid #E5E7EB;">
+    <h2 style="font-size:1rem;font-weight:600;margin:0;">Recent orders</h2>
+  </div>
+  <div class="text-center py-5 text-muted">
+    <i class="bi bi-receipt" style="font-size:2rem;opacity:0.3;"></i>
+    <p class="mt-2 mb-0">No orders yet.</p>
+  </div>
+</div>
+  </div>
+</div>
+{% endblock %}

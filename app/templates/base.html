@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SellerSync{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body { background: #F8F9FA; font-family: "Segoe UI", sans-serif; }
+    .sidebar { width: 240px; min-height: 100vh; background: #fff; border-right: 1px solid #E5E7EB; position: fixed; top: 0; left: 0; z-index: 100; }
+    .sidebar-brand { padding: 1.25rem 1.5rem; border-bottom: 1px solid #E5E7EB; font-size: 1.2rem; font-weight: 700; color: #4F46E5; text-decoration: none; display: block; }
+    .sidebar-brand span { color: #111; }
+    .nav-item a { display: flex; align-items: center; gap: 10px; padding: 0.6rem 1.5rem; color: #6B7280; text-decoration: none; font-size: 0.9rem; }
+    .nav-item a:hover { background: #EEF2FF; color: #4F46E5; font-weight: 500; }
+    .nav-item a i { font-size: 1.1rem; width: 20px; }
+    .nav-section-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; color: #9CA3AF; padding: 1rem 1.5rem 0.3rem; }
+    .main-content { margin-left: 240px; min-height: 100vh; }
+    .topbar { background: #fff; border-bottom: 1px solid #E5E7EB; padding: 0.85rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+    .page-body { padding: 2rem; }
+    .stat-card { background: #fff; border: 1px solid #E5E7EB; border-radius: 12px; padding: 1.25rem 1.5rem; }
+    .stat-card .stat-label { font-size: 0.8rem; color: #6B7280; margin-bottom: 4px; }
+    .stat-card .stat-value { font-size: 1.75rem; font-weight: 600; color: #111; line-height: 1; }
+    .badge-status { font-size: 0.75rem; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+    .badge-status-new { background:#EFF6FF; color:#1D4ED8; }
+    .badge-status-confirmed { background:#F0FDF4; color:#15803D; }
+    .badge-status-packed { background:#FFFBEB; color:#B45309; }
+    .badge-status-shipped { background:#F5F3FF; color:#6D28D9; }
+    .badge-status-delivered { background:#F0FDF4; color:#166534; }
+    .badge-status-cancelled { background:#FEF2F2; color:#DC2626; }
+  </style>
+</head>
+<body>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div style="position:fixed;top:1rem;right:1rem;z-index:9999;min-width:300px;">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm">
+          {{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+{% if current_user.is_authenticated %}
+<aside class="sidebar">
+  <a href="{{ url_for('dashboard.index') }}" class="sidebar-brand">Seller<span>Sync</span></a>
+  <nav style="padding: 1rem 0;">
+    <div class="nav-section-label">Main</div>
+    <div class="nav-item"><a href="{{ url_for('dashboard.index') }}"><i class="bi bi-grid-1x2"></i> Dashboard</a></div>
+    <div class="nav-item"><a href="{{ url_for('inbox.index') }}"><i class="bi bi-chat-dots"></i> Inbox</a></div>
+    <div class="nav-section-label">Store</div>
+    <div class="nav-item"><a href="{{ url_for('inventory.index') }}"><i class="bi bi-box-seam"></i> Inventory</a></div>
+    <div class="nav-item"><a href="{{ url_for('orders.index') }}"><i class="bi bi-receipt"></i> Orders</a></div>
+    <div class="nav-item"><a href="{{ url_for('customers.index') }}"><i class="bi bi-people"></i> Customers</a></div>
+    <div class="nav-section-label">Account</div>
+    <div class="nav-item"><a href="{{ url_for('auth.logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a></div>
+  </nav>
+</aside>
+<div class="main-content">
+  <div class="topbar">
+    <span class="fw-semibold">{{ current_user.shop_name }}</span>
+    <span class="text-muted" style="font-size:0.85rem;">{{ current_user.name }}</span>
+  </div>
+  <div class="page-body">
+  </div>
+</div>
+{% else %}
+{% endif %}
+
+{% block content %}{% endblock %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
