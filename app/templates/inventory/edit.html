@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Edit Product - SellerSync{% endblock %}
+{% block sidebar %}
+<aside class="sidebar">
+  <a href="{{ url_for('dashboard.index') }}" class="sidebar-brand">Seller<span>Sync</span></a>
+  <nav style="padding: 1rem 0;">
+    <div class="nav-section-label">Main</div>
+    <div class="nav-item"><a href="{{ url_for('dashboard.index') }}"><i class="bi bi-grid-1x2"></i> Dashboard</a></div>
+    <div class="nav-item"><a href="{{ url_for('inbox.index') }}"><i class="bi bi-chat-dots"></i> Inbox</a></div>
+    <div class="nav-section-label">Store</div>
+    <div class="nav-item"><a href="{{ url_for('inventory.index') }}" class="active"><i class="bi bi-box-seam"></i> Inventory</a></div>
+    <div class="nav-item"><a href="{{ url_for('orders.index') }}"><i class="bi bi-receipt"></i> Orders</a></div>
+    <div class="nav-item"><a href="{{ url_for('customers.index') }}"><i class="bi bi-people"></i> Customers</a></div>
+    <div class="nav-section-label">Account</div>
+    <div class="nav-item"><a href="{{ url_for('auth.logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a></div>
+  </nav>
+</aside>
+{% endblock %}
+{% block content %}
+<div class="main-content">
+  <div class="topbar">
+    <span class="fw-semibold">Edit Product</span>
+    <a href="{{ url_for('inventory.index') }}" class="btn btn-sm btn-outline-secondary">Back to Inventory</a>
+  </div>
+  <div class="page-body">
+    <div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:2rem;max-width:600px;">
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label fw-medium">Product name *</label>
+          <input type="text" name="name" class="form-control" value="{{ product.name }}" required>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="form-label fw-medium">Price (Rs.) *</label>
+            <input type="number" name="price" class="form-control" value="{{ product.price }}" step="0.01" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-medium">Stock count</label>
+            <input type="number" name="stock_count" class="form-control" value="{{ product.stock_count }}">
+          </div>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="form-label fw-medium">Category</label>
+            <input type="text" name="category" class="form-control" value="{{ product.category or '' }}">
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-medium">SKU</label>
+            <input type="text" name="sku" class="form-control" value="{{ product.sku or '' }}">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-medium">Low stock alert when below</label>
+          <input type="number" name="low_stock_threshold" class="form-control" value="{{ product.low_stock_threshold }}">
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-medium">Description</label>
+          <textarea name="description" class="form-control" rows="3">{{ product.description or '' }}</textarea>
+        </div>
+        <button type="submit" class="btn w-100" style="background:#4F46E5;color:#fff;padding:0.7rem;border-radius:8px;font-weight:500;">
+          Save Changes
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

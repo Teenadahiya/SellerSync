@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Inventory - SellerSync{% endblock %}
+{% block sidebar %}
+<aside class="sidebar">
+  <a href="{{ url_for('dashboard.index') }}" class="sidebar-brand">Seller<span>Sync</span></a>
+  <nav style="padding: 1rem 0;">
+    <div class="nav-section-label">Main</div>
+    <div class="nav-item"><a href="{{ url_for('dashboard.index') }}"><i class="bi bi-grid-1x2"></i> Dashboard</a></div>
+    <div class="nav-item"><a href="{{ url_for('inbox.index') }}"><i class="bi bi-chat-dots"></i> Inbox</a></div>
+    <div class="nav-section-label">Store</div>
+    <div class="nav-item"><a href="{{ url_for('inventory.index') }}" class="active"><i class="bi bi-box-seam"></i> Inventory</a></div>
+    <div class="nav-item"><a href="{{ url_for('orders.index') }}"><i class="bi bi-receipt"></i> Orders</a></div>
+    <div class="nav-item"><a href="{{ url_for('customers.index') }}"><i class="bi bi-people"></i> Customers</a></div>
+    <div class="nav-section-label">Account</div>
+    <div class="nav-item"><a href="{{ url_for('auth.logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a></div>
+  </nav>
+</aside>
+{% endblock %}
+{% block content %}
+<div class="main-content">
+  <div class="topbar">
+    <span class="fw-semibold">Inventory</span>
+    <a href="{{ url_for('inventory.add') }}" class="btn btn-sm" style="background:#4F46E5;color:#fff;border-radius:8px;padding:6px 16px;">
+      <i class="bi bi-plus"></i> Add Product
+    </a>
+  </div>
+  <div class="page-body">
+    <form method="GET" class="mb-4 d-flex gap-2">
+      <input type="text" name="search" value="{{ search }}" class="form-control" placeholder="Search products..." style="max-width:300px;">
+      <button type="submit" class="btn btn-outline-secondary">Search</button>
+      {% if search %}
+        <a href="{{ url_for('inventory.index') }}" class="btn btn-outline-danger">Clear</a>
+      {% endif %}
+    </form>
+
+    {% if products %}
+    <div style="background:#fff;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;">
+      <table class="table table-hover mb-0" style="font-size:0.88rem;">
+        <thead style="background:#F9FAFB;">
+          <tr>
+            <th class="px-3 py-2 text-muted fw-medium">Product</th>
+            <th class="py-2 text-muted fw-medium">Category</th>
+            <th class="py-2 text-muted fw-medium">Price</th>
+            <th class="py-2 text-muted fw-medium">Stock</th>
+            <th class="py-2 text-muted fw-medium">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for product in products %}
+          <tr>
+            <td class="px-3 py-2">
+              <div class="fw-medium">{{ product.name }}</div>
+              {% if product.sku %}<div class="text-muted" style="font-size:0.78rem;">SKU: {{ product.sku }}</div>{% endif %}
+            </td>
+            <td class="py-2 text-muted">{{ product.category or '-' }}</td>
+            <td class="py-2 fw-medium">Rs. {{ "{:,.0f}".format(product.price) }}</td>
+            <td class="py-2">
+              {% if product.is_out_of_stock %}
+                <span class="badge" style="background:#FEF2F2;color:#DC2626;">Out of stock</span>
+              {% elif product.is_low_stock %}
+                <span class="badge" style="background:#FFFBEB;color:#B45309;">Low: {{ product.stock_count }} left</span>
+              {% else %}
+                <span class="badge" style="background:#F0FDF4;color:#15803D;">{{ product.stock_count }} in stock</span>
+              {% endif %}
+            </td>
+            <td class="py-2">
+              <a href="{{ url_for('inventory.edit', id=product.id) }}" class="btn btn-sm btn-outline-secondary me-1">Edit</a>
+              <a href="{{ url_for('inventory.delete', id=product.id) }}" class="btn btn-sm btn-outline-danger"
+                onclick="return confirm('Delete this product?')">Delete</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+      <i class="bi bi-box-seam" style="font-size:3rem;opacity:0.2;"></i>
+      <p class="mt-3 mb-2">No products yet.</p>
+      <a href="{{ url_for('inventory.add') }}" class="btn" style="background:#4F46E5;color:#fff;border-radius:8px;">Add your first product</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
